@@ -3,4 +3,7 @@
 .public-demo-banner strong { font-size:10px; letter-spacing:.11em; white-space:nowrap; }
 .public-demo-banner a { color:#175f65; white-space:nowrap; font-weight:700; text-underline-offset:3px; }
 .public-demo-banner a:hover { color:#0e3438; }
-@media(max-width:700px) { .public-demo-banner { align-items:flex-start; } .public-demo-banner > div { display:block; } .public-demo-banner > div span { display:block; margin-top:3px; } }
+.public-demo-links { display:flex; align-items:center; flex-wrap:wrap; gap:7px 16px; }
+.public-demo-links a { text-decoration:none; border-bottom:1px solid #8ec7bd; padding-bottom:2px; }
+.public-demo-links a:focus-visible { outline:2px solid #175f65; outline-offset:4px; }
+@media(max-width:800px) { .public-demo-banner { align-items:flex-start; flex-direction:column; } .public-demo-banner > div { display:block; } .public-demo-banner > div span { display:block; margin-top:3px; } .public-demo-links { gap:6px 13px; } }

@@ -59,15 +59,23 @@ test("design-system controls expose the selected semantic status", () => {
   dom.window.close();
 });
 
-test("screenshot buttons open and close the image dialog", () => {
+test("hero links lead to the interactive app and the case-study walkthrough", () => {
+  const dom = createShowcase();
+  const document = dom.window.document;
+  assert.equal(document.querySelector(".hero-actions .primary").getAttribute("href"), "#workflow");
+  const liveApp = document.querySelector("#open-preview");
+  assert.equal(liveApp.getAttribute("href"), "https://sandeep-merchant-signal.pages.dev/");
+  assert.equal(liveApp.getAttribute("target"), "_blank");
+  dom.window.close();
+});
+
+test("screenshot expansion opens and closes its separate image dialog", () => {
   const dom = createShowcase();
   const document = dom.window.document;
   const dialog = document.querySelector("#screenshot-dialog");
-  document.querySelector("#open-preview").click();
+  document.querySelector("#open-preview-secondary").click();
   assert.equal(dialog.hasAttribute("open"), true);
   document.querySelector("#close-preview").click();
   assert.equal(dialog.hasAttribute("open"), false);
-  document.querySelector("#open-preview-secondary").click();
-  assert.equal(dialog.hasAttribute("open"), true);
   dom.window.close();
 });

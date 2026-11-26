@@ -140,9 +140,7 @@
   });
 
   const dialog = document.getElementById("screenshot-dialog");
-  for (const id of ["open-preview", "open-preview-secondary"]) {
-    document.getElementById(id).addEventListener("click", () => dialog.showModal());
-  }
+  document.getElementById("open-preview-secondary").addEventListener("click", () => dialog.showModal());
   document.getElementById("close-preview").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
