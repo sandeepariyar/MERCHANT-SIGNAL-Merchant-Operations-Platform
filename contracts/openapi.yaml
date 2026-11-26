@@ -1,0 +1,200 @@
+openapi: 3.1.0
+info:
+  title: MERCHANT SIGNAL Demo API
+  version: 2.0.0
+  description: >-
+    Typed HTTP contract for a synthetic merchant incident and support response demo.
+    No Wolt systems or real merchant data are accessed.
+servers:
+  - url: /
+paths:
+  /api/state:
+    get:
+      summary: Read the current demo snapshot
+      operationId: getDemoState
+      parameters:
+        - $ref: '#/components/parameters/Session'
+      responses:
+        '200':
+          description: Current projection of baseline plus saved actions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DemoState'
+        '400':
+          $ref: '#/components/responses/Error'
+        '503':
+          $ref: '#/components/responses/Error'
+  /api/action:
+    post:
+      summary: Apply one state-machine action
+      operationId: applyAction
+      description: >-
+        Ownership is required for recovery, notes and escalation. Each incident
+        kind has its own first-stage repair and second-stage replay/verification.
+        Resolution requires a healthy integration and zero remaining affected
+        operations. Reusing the same session/actionKey and payload is idempotent;
+        changing its payload returns HTTP 409.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActionRequest'
+      responses:
+        '201':
+          description: Newly applied operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionResult'
+        '200':
+          description: Action key was already applied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionResult'
+        '400':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '413':
+          $ref: '#/components/responses/Error'
+        '503':
+          $ref: '#/components/responses/Error'
+    delete:
+      summary: Reset one isolated demo session
+      operationId: resetDemoState
+      parameters:
+        - $ref: '#/components/parameters/Session'
+      responses:
+        '200':
+          description: Session action log cleared
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    const: reset
+        '400':
+          $ref: '#/components/responses/Error'
+        '503':
+          $ref: '#/components/responses/Error'
+components:
+  parameters:
+    Session:
+      name: session
+      in: query
+      required: true
+      description: Random client-local session identifier (8–64 URL-safe characters)
+      schema:
+        type: string
+        pattern: '^[a-zA-Z0-9_-]{8,64}$'
+  responses:
+    Error:
+      description: Validation, recovery precondition or storage error
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error:
+                type: string
+  schemas:
+    ActionRequest:
+      type: object
+      required: [session, type, incidentId, actionKey]
+      properties:
+        session:
+          type: string
+          pattern: '^[a-zA-Z0-9_-]{8,64}$'
+        type:
+          type: string
+          enum: [SIMULATE_OUTAGE, ASSIGN, RESTORE, RETRY, RESOLVE, FIX_MENU, PUBLISH_MENU, DRAIN_WEBHOOK, REPLAY_WEBHOOK, RECONCILE_CATALOG, VERIFY_CATALOG, ADD_NOTE, ESCALATE]
+        incidentId:
+          type: string
+          pattern: '^[A-Z0-9-]{0,32}$'
+        actionKey:
+          type: string
+          pattern: '^[a-zA-Z0-9-]{8,64}$'
+        detail:
+          type: string
+          maxLength: 280
+          description: Required only for ADD_NOTE, with 4–280 non-whitespace-trimmed characters after trimming.
+    ActionResult:
+      type: object
+      required: [status, actionId]
+      properties:
+        status:
+          type: string
+          enum: [applied, already-applied]
+        actionId:
+          type: string
+          format: uuid
+    DemoState:
+      type: object
+      required: [merchants, incidents, events, supportCases, summary, activity, mode, savedActions]
+      properties:
+        merchants:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        incidents:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        events:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        supportCases:
+          type: array
+          description: Synthetic merchant chat/operations cases linked to incidents, including saved internal notes and escalation state.
+          items:
+            type: object
+            required: [id, incidentId, channel, requester, firstMessage, opened, escalated, notes]
+            properties:
+              id: { type: string }
+              incidentId: { type: string }
+              channel: { type: string, enum: [Merchant chat, Operations alert] }
+              requester: { type: string }
+              firstMessage: { type: string }
+              opened: { type: string }
+              escalated: { type: boolean }
+              notes:
+                type: array
+                items:
+                  type: object
+                  required: [id, time, author, text]
+                  properties:
+                    id: { type: string }
+                    time: { type: string }
+                    author: { type: string }
+                    text: { type: string }
+        summary:
+          type: object
+          required: [openIncidents, criticalIncidents, operationsAtRisk, recoveredOperations, merchantsAffected, healthyMerchants, reliability]
+          properties:
+            openIncidents: { type: integer }
+            criticalIncidents: { type: integer }
+            operationsAtRisk: { type: integer }
+            recoveredOperations: { type: integer }
+            merchantsAffected: { type: integer }
+            healthyMerchants: { type: integer }
+            reliability: { type: number }
+        activity:
+          type: array
+          items:
+            type: number
+        mode:
+          type: string
+          const: persistent-demo
+        savedActions:
+          type: integer
