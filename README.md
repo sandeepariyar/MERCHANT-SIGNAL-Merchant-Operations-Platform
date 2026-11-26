@@ -3,9 +3,10 @@
 **An independent merchant-operations engineering case study by Sandeep Pariyar.** Built with React, TypeScript, Cloudflare Workers, D1 and an interactive component library.
 
 <p>
+  <a href="https://sandeep-merchant-signal.pages.dev/"><img alt="Launch full interactive React app" src="https://img.shields.io/badge/LAUNCH-FULL%20REACT%20APP-0f8c70?style=for-the-badge&logo=cloudflarepages&logoColor=white" /></a>
   <a href="https://sandeepariyar.github.io/MERCHANT-SIGNAL-Merchant-Operations-Platform/"><img alt="Open interactive web showcase" src="https://img.shields.io/badge/OPEN-WEB%20SHOWCASE-0f8c70?style=for-the-badge&logo=githubpages&logoColor=white" /></a>
   <a href="https://sandeepariyar.github.io/MERCHANT-SIGNAL-Merchant-Operations-Platform/#workflow"><img alt="Try the incident walkthrough" src="https://img.shields.io/badge/TRY-INCIDENT%20WALKTHROUGH-15363d?style=for-the-badge" /></a>
-  <a href="https://sandeepariyar.github.io/MERCHANT-SIGNAL-Merchant-Operations-Platform/#design"><img alt="Explore design system" src="https://img.shields.io/badge/EXPLORE-DESIGN%20SYSTEM-327f76?style=for-the-badge" /></a>
+  <a href="https://sandeep-merchant-signal.pages.dev/design-system"><img alt="Explore design system" src="https://img.shields.io/badge/EXPLORE-DESIGN%20SYSTEM-327f76?style=for-the-badge" /></a>
 </p>
 <p>
   <a href="docs/ARCHITECTURE.md"><img alt="Architecture documentation" src="https://img.shields.io/badge/READ-ARCHITECTURE-607e77?style=flat-square" /></a>
@@ -19,7 +20,7 @@ MERCHANT SIGNAL is a modern, interactive operations workspace for a fictional He
 
 **[Open the public web view](https://sandeepariyar.github.io/MERCHANT-SIGNAL-Merchant-Operations-Platform/)** to explore a responsive product case study, click through a simulated POS recovery and interact with design-system status components. The web showcase is static and uses fictional data. It does not connect to the backend.
 
-**Full operational app:** The deployed React + Worker + D1 application remains owner-private while anonymous-session security is hardened. This public repository includes its source, an actual interface screenshot, the app's `/design-system` route and local setup instructions. You can inspect and run the real implementation locally.
+**[Launch the full React operations app](https://sandeep-merchant-signal.pages.dev/)** on Cloudflare Pages. This is the real React workspace and component library, with incident actions validated and saved entirely in your browser. Try the outage, ownership, recovery, support notes, order trace and design system. The original Worker + D1 deployment remains owner-private; its server-backed API is never exposed by the public Pages build. See [public demo boundaries](docs/PUBLIC_DEMO.md).
 
 This is **not** a Wolt product, a Wolt integration, or a copy of its internal tools. Every merchant, order, event and status in this demonstration is synthetic.
 
@@ -35,7 +36,7 @@ This is **not** a Wolt product, a Wolt integration, or a copy of its internal to
 8. **Verify and resolve** the incident. Inspect its saved audit timeline.
 9. Refresh the page: the scenario persists in your browser's isolated demo session. Use **Reset scenario** to start again.
 
-The API enforces ownership and the order of recovery operations. A replay is rejected if the upstream integration is still degraded, and a case cannot be resolved while affected operations remain. Repeated requests with the same action key and payload are idempotent; reusing a key with a different payload is rejected.
+The shared TypeScript domain engine enforces ownership and the order of recovery operations in the public browser-local demo; the separate private API also validates those transitions server-side. A replay is rejected if the upstream integration is still degraded, and a case cannot be resolved while affected operations remain. Repeated requests with the same action key and payload are idempotent; reusing a key with a different payload is rejected.
 
 The four incident types have **different recovery plans**. POS failures restore/replay order handoffs, menu errors validate/republish items, webhook delays recover/redeliver queued events, and catalog mismatches reconcile/verify pricing. The UI only claims completion after the corresponding state-machine action has succeeded.
 
@@ -54,11 +55,11 @@ The full application's design-system page reuses its `StatusPill`, `MetricCards`
 
 ## Engineering architecture
 
-- **Frontend:** React 19, TypeScript, Next-compatible routing through Vinext, responsive CSS and accessible semantic controls.
+- **Frontend:** React 19, TypeScript, Next-compatible routing through Vinext for the full-stack app, and a static Vite build reusing those React components for Cloudflare Pages.
 - **Backend:** TypeScript API routes on a Cloudflare Worker. All scenario mutations are validated on the server, not only in the UI.
 - **Persistence:** Cloudflare D1 + Drizzle ORM. An append-only action history drives a deterministic projection of current state and incident timelines.
 - **Reliability:** Per-session action keys with payload conflict detection, database-row-ordered replay, explicit ownership/state transitions, disabled invalid actions, resilient API-error presentation and polling for state refresh.
-- **Testing:** Eight Node domain tests, eight React Testing Library interaction tests and seven live Worker/D1 HTTP integration scenarios. The API suite covers malformed JSON, idempotency, persistence, ownership, recovery and reset. TypeScript runs in strict mode.
+- **Testing:** Eight Node domain tests, eleven React Testing Library / browser-adapter interaction tests and seven live Worker/D1 HTTP integration scenarios. The API suite covers malformed JSON, idempotency, persistence, ownership, recovery and reset. TypeScript runs in strict mode.
 - **Delivery:** A GitHub Actions workflow runs lint, strict type checking, domain/UI tests, a production build, D1 migrations and Worker API scenarios.
 
 The backend is **TypeScript**, not Go. The route shapes are straightforward to implement in Go later; `contracts/openapi.yaml` records the current HTTP contract. Neither real Wolt account access nor merchant APIs are required.
@@ -84,7 +85,7 @@ Example:
 }
 ```
 
-Session IDs and action keys are random identifiers created by the client. This is a portfolio demo, not a production authentication or authorization design. The published preview should remain private until appropriate hardening is completed.
+Session IDs and action keys are random identifiers created by the client. This is a portfolio demo, not a production authentication or authorization design. The Worker + D1 preview remains private until appropriate hardening; the public Cloudflare Pages demo has no writable backend.
 
 Additional action types: `FIX_MENU`, `PUBLISH_MENU`, `DRAIN_WEBHOOK`, `REPLAY_WEBHOOK`, `RECONCILE_CATALOG`, `VERIFY_CATALOG`, `ADD_NOTE`, and `ESCALATE`. `ADD_NOTE` requires a `detail` string between 4 and 280 characters. The linked support cases are fictional and notes exist only in the isolated demo session. See [the OpenAPI contract](contracts/openapi.yaml).
 
