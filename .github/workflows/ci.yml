@@ -27,6 +27,7 @@ jobs:
       - run: npm run test:domain
       - run: npm run test:ui
       - run: npm run test:showcase
+      - run: npm run build:public-demo
       - run: npm run build
       - name: Prepare local test database
         run: |

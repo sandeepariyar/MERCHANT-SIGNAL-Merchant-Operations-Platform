@@ -1,0 +1,6 @@
+.public-demo-banner { min-height: 45px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px clamp(12px, 3vw, 40px); background:#dff4ef; border-bottom:1px solid #9bcfc5; color:#19484b; font: 500 12px/1.4 Inter,"Segoe UI",sans-serif; position:relative; z-index:50; }
+.public-demo-banner > div { display:flex; flex-wrap:wrap; gap:5px 13px; align-items:center; }
+.public-demo-banner strong { font-size:10px; letter-spacing:.11em; white-space:nowrap; }
+.public-demo-banner a { color:#175f65; white-space:nowrap; font-weight:700; text-underline-offset:3px; }
+.public-demo-banner a:hover { color:#0e3438; }
+@media(max-width:700px) { .public-demo-banner { align-items:flex-start; } .public-demo-banner > div { display:block; } .public-demo-banner > div span { display:block; margin-top:3px; } }

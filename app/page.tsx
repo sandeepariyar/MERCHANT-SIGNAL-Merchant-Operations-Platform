@@ -46,6 +46,7 @@ export default function Home() {
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const [savedCount, setSavedCount] = useState(0);
+  const [demoMode, setDemoMode] = useState("");
   const [mobileNav, setMobileNav] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -60,6 +61,7 @@ export default function Home() {
     if (!response.ok || !("incidents" in body)) throw new Error("error" in body ? body.error : "Could not load demo state.");
     setState(body);
     setSavedCount(body.savedActions || 0);
+    setDemoMode(body.mode);
     setConnection("persistent");
   }, []);
 
@@ -179,7 +181,7 @@ export default function Home() {
       <header className="topbar"><div className="topbar-left"><button className="mobile-menu icon-button" type="button" onClick={() => setMobileNav(true)} aria-label="Open navigation"><Menu size={20} /></button><span className="breadcrumb">Workspace</span><span className="breadcrumb-separator">/</span><strong>{navItems.find((item) => item.id === view)?.label}</strong><span className="topbar-mode">DEMO ENVIRONMENT</span></div><div className="topbar-right"><div className="topbar-search"><Search size={16} /><input ref={searchRef} value={query} onChange={(e) => setQuery(e.target.value)} onFocus={() => { if (view !== "overview" && view !== "incidents") setView("incidents"); }} placeholder="Search incidents" aria-label="Search incidents" /><kbd>⌘ K</kbd></div><span className="topbar-separator" /><span className="agent-avatar" title="Demo operator">SP</span></div></header>
 
       <div className="page-container">
-        <div className="page-intro"><div><div className="page-eyebrow"><span className="signal-square" /> {currentTitle.eyebrow}</div><h1>{currentTitle.title}</h1><p>{currentTitle.subtitle}</p></div><div className="intro-actions"><div className={`connection-label ${connection}`}><span />{connection === "persistent" ? "Demo API connected" : connection === "connecting" ? "Connecting to API" : "API unavailable"}</div><button className="run-button" type="button" disabled={pending || connection !== "persistent" || state.incidents.some((i) => i.id === "INC-2410")} onClick={() => doAction("SIMULATE_OUTAGE", "INC-2410")}><Play size={16} fill="currentColor" />{state.incidents.some((i) => i.id === "INC-2410") ? "Scenario running" : pending ? "Working..." : "Simulate POS outage"}</button></div></div>
+        <div className="page-intro"><div><div className="page-eyebrow"><span className="signal-square" /> {currentTitle.eyebrow}</div><h1>{currentTitle.title}</h1><p>{currentTitle.subtitle}</p></div><div className="intro-actions"><div className={`connection-label ${connection}`}><span />{connection === "persistent" ? demoMode === "browser-local-demo" ? "Browser-local demo ready" : "Demo API connected" : connection === "connecting" ? "Loading scenario" : "Scenario storage unavailable"}</div><button className="run-button" type="button" disabled={pending || connection !== "persistent" || state.incidents.some((i) => i.id === "INC-2410")} onClick={() => doAction("SIMULATE_OUTAGE", "INC-2410")}><Play size={16} fill="currentColor" />{state.incidents.some((i) => i.id === "INC-2410") ? "Scenario running" : pending ? "Working..." : "Simulate POS outage"}</button></div></div>
 
         {notice && <div className={`toast-banner ${notice.error ? "toast-error" : "toast-success"}`} role="status"><span>{notice.error ? <CircleHelp size={18} /> : <CheckCircle2 size={18} />}</span><p>{notice.message}</p><button aria-label="Dismiss notice" type="button" onClick={() => setNotice(null)}><X size={16} /></button></div>}
 

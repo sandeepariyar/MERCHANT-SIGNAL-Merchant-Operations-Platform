@@ -125,12 +125,12 @@ export function SystemDesign() {
   const stages = [
     { icon: <Layers3 size={22} />, title: "Interface layer", body: "React, TypeScript, semantic components and responsive operational views.", tag: "FRONTEND" },
     { icon: <Workflow size={22} />, title: "Application API", body: "Typed routes, kind-specific recovery constraints, validated notes and idempotency keys.", tag: "SERVICE" },
-    { icon: <DatabaseZap size={22} />, title: "Persistence", body: "Isolated sessions, linked support cases and an append-only action trail in Cloudflare D1.", tag: "DATA" },
+    { icon: <DatabaseZap size={22} />, title: "Persistence", body: "Isolated sessions and an append-only action trail. Public Pages demo uses browser storage; the private full-stack deployment uses Cloudflare D1.", tag: "DATA" },
     { icon: <ShieldCheck size={22} />, title: "Quality", body: "State-machine regression tests, real API smoke checks and responsive semantic controls.", tag: "RELIABILITY" },
   ];
   return <div className="design-layout"><div className="design-intro"><span className="section-kicker"><span className="accent-line" /> SYSTEM OVERVIEW</span><h2>A considered system, not just a dashboard.</h2><p>MERCHANT SIGNAL is an independent engineering concept. It uses fictional merchants and orders, with no real Wolt account access or operational data.</p></div>
     <div className="design-grid">{stages.map((stage) => <div className="design-card" key={stage.title}><span className="design-card-icon">{stage.icon}</span><small>{stage.tag}</small><h3>{stage.title}</h3><p>{stage.body}</p></div>)}</div>
     <div className="design-specimens"><div className="specimen-head"><h3>Semantic component language</h3><p>Status is conveyed by text and iconography as well as color.</p></div><div className="specimen-content"><StatusPill tone="critical">Critical</StatusPill><StatusPill tone="high">High priority</StatusPill><StatusPill tone="medium">Monitoring</StatusPill><StatusPill tone="resolved">Healthy</StatusPill><StatusPill tone="info">Informational</StatusPill></div></div>
-    <div className="source-note"><Terminal size={18} /><p>Designed and engineered by <strong>Sandeep Pariyar</strong> as a recruiting case study. Workflow outcomes are simulated; service actions are stored in the demo database. Not affiliated with Wolt.</p></div>
+    <div className="source-note"><Terminal size={18} /><p>Designed and engineered by <strong>Sandeep Pariyar</strong> as a recruiting case study. All outcomes are simulated. Public demo actions stay in this browser; the separate private full-stack service uses D1. Not affiliated with Wolt.</p></div>
   </div>;
 }
