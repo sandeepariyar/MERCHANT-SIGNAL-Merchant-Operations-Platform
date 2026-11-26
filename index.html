@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#091a21" />
+    <meta name="description" content="Merchant Signal is an independent merchant operations engineering case study by Sandeep Pariyar. Explore an interactive incident walkthrough, architecture, design system, and implementation evidence." />
+    <meta property="og:title" content="MERCHANT SIGNAL | Operations Resolution Studio" />
+    <meta property="og:description" content="From delayed order to verified recovery. An interactive React and TypeScript engineering case study." />
+    <meta property="og:type" content="website" />
+    <title>MERCHANT SIGNAL | Operations Resolution Studio</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23091a21'/%3E%3Cpath d='M15 44V20l10 14 9-14 10 14V20h5v24h-7L34 31l-9 13h-7' fill='none' stroke='%2337e5b6' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./showcase.css" />
+    <script src="./showcase.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Merchant Signal home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-name">MERCHANT <strong>SIGNAL</strong><small>OPERATIONS STUDIO</small></span>
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#workflow">Walkthrough</a>
+          <a href="#system">Engineering</a>
+          <a href="#design">Design system</a>
+        </nav>
+        <a class="header-cta" href="https://github.com/sandeepariyar/MERCHANT-SIGNAL-Merchant-Operations-Platform" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main id="main">
+        <section class="hero" id="top" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="overline"><span class="live-dot" aria-hidden="true"></span> INDEPENDENT ENGINEERING CASE STUDY <span class="overline-divider"></span> 2026</div>
+            <h1 id="hero-title">Every delay<br />has a <em>signal.</em></h1>
+            <p class="hero-lead">A merchant operations workspace designed to turn fragmented order events, POS failures and support cases into one traceable recovery workflow.</p>
+            <p class="hero-support">Product thinking, interaction design and working React + TypeScript engineering, brought together in one demonstrator.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#workflow">Try the interactive walkthrough <span aria-hidden="true">↓</span></a>
+              <button class="button quiet" id="open-preview" type="button">See actual product UI <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="hero-meta"><span>01 / 03 <strong>Investigate</strong></span><span>02 / 03 <strong>Recover</strong></span><span>03 / 03 <strong>Verify</strong></span></div>
+          </div>
+          <div class="hero-visual" aria-label="Actual Merchant Signal overview screenshot">
+            <div class="display-header"><span class="display-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>MERCHANT SIGNAL / OVERVIEW</span><span class="display-online">SYSTEM PREVIEW <b></b></span></div>
+            <img class="overview-image" src="./public/showcase/overview.jpg" alt="Actual Merchant Signal interface with operational metrics, a trend chart, risk signals and merchant health" width="1200" height="750" />
+            <div class="visual-stamp"><span class="stamp-symbol">MS<span>+</span></span><div><strong>Built for the messy middle.</strong><small>Trace an incident from symptom to outcome.</small></div></div>
+            <button class="expand-visual" id="open-preview-secondary" type="button" aria-label="Enlarge application screenshot">Expand screenshot <span aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+
+        <section class="evidence-band" aria-label="Project facts">
+          <div><span>STACK</span><strong>React · TypeScript · Cloudflare</strong></div>
+          <div><span>BEHAVIOR</span><strong>Event projection + guarded transitions</strong></div>
+          <div><span>QUALITY</span><strong>Domain · UI · Worker API tests</strong></div>
+          <div><span>DATA</span><strong>Fictional merchants and orders</strong></div>
+        </section>
+
+        <section class="section-intro" id="workflow" aria-labelledby="workflow-title">
+          <div class="section-heading"><span class="eyebrow">01 / PRODUCT INTERACTION</span><h2 id="workflow-title">From outage to <span>resolution.</span></h2></div>
+          <div class="section-description"><p>Explore a shortened, browser-only simulation of the real app's incident workflow. Each button moves the same fictional POS incident to its next valid state.</p><span class="note-pill"><span></span> SAFE DEMONSTRATION · NO API CALLS</span></div>
+        </section>
+
+        <section class="workflow-layout" aria-label="Interactive incident simulation">
+          <div class="workflow-navigation">
+            <div class="panel-eyebrow">SCENARIO / INC-2410</div>
+            <h3>POS handoff interrupted</h3>
+            <p>A queued order cannot reach the merchant's point-of-sale system.</p>
+            <ol class="stage-list" id="stage-list" aria-label="Recovery stages">
+              <li><span class="stage-marker">01</span><div><strong>Detect the failure</strong><small>Incident signal</small></div></li>
+              <li><span class="stage-marker">02</span><div><strong>Take ownership</strong><small>Accountability</small></div></li>
+              <li><span class="stage-marker">03</span><div><strong>Restore POS</strong><small>Upstream connection</small></div></li>
+              <li><span class="stage-marker">04</span><div><strong>Replay queue</strong><small>Event recovery</small></div></li>
+              <li><span class="stage-marker">05</span><div><strong>Verify and resolve</strong><small>Audit completion</small></div></li>
+            </ol>
+            <button class="text-button" type="button" id="reset-workflow">Reset this scenario <span aria-hidden="true">↺</span></button>
+          </div>
+
+          <div class="workflow-detail" aria-live="polite" aria-atomic="true">
+            <div class="detail-topline"><span>INCIDENT DESK <span class="breadcrumb-sep">/</span> INC-2410</span><span id="incident-badge" class="status-pill risk">DEGRADED</span></div>
+            <div class="detail-main">
+              <div><span class="tiny-label">CURRENT DECISION</span><h3 id="decision-title">Order handoff has failed</h3><p id="decision-copy">A merchant's POS endpoint is unavailable. Order ORD-2841 is queued, and an operational incident has been raised.</p></div>
+              <div class="signal-graphic" aria-hidden="true"><span class="signal-ring"></span><span class="signal-ring inner"></span><span class="signal-center">!</span></div>
+            </div>
+            <div class="detail-metrics"><div><span>MERCHANT</span><strong>Helsinki Harbour Café</strong></div><div><span>AFFECTED ORDER</span><strong>ORD-2841</strong></div><div><span>POS CONNECTION</span><strong id="pos-state">Unavailable</strong></div></div>
+            <div class="audit-panel"><div class="audit-heading"><strong>Event timeline</strong><span>APPEND-ONLY CONCEPT</span></div><ol id="audit-list" class="audit-list"><li><span>18:42</span><strong>POS handoff failed</strong><small>Order queued for recovery</small></li></ol></div>
+            <div class="detail-actions"><button type="button" id="next-action" class="button primary">Take ownership <span aria-hidden="true">›</span></button><span id="decision-hint">Required before recovery actions</span></div>
+          </div>
+        </section>
+
+        <section class="breakout" aria-labelledby="breakout-title"><span class="breakout-line"></span><div><span class="eyebrow">THE PRODUCT QUESTION</span><h2 id="breakout-title">Can a support engineer understand the <em>whole story</em> without switching between six tools?</h2></div><p>Merchant health, the affected order, the incident state and its audit trail share one interaction model. That connection drives the product architecture.</p></section>
+
+        <section class="section-intro" id="system" aria-labelledby="system-title"><div class="section-heading"><span class="eyebrow">02 / ENGINEERING</span><h2 id="system-title">Designed as a <span>system.</span></h2></div><div class="section-description"><p>This is more than a visual UI exercise. The source contains a server-side action model, persistent event history, D1 database migrations and automated tests.</p><a class="inline-link" href="https://github.com/sandeepariyar/MERCHANT-SIGNAL-Merchant-Operations-Platform/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Read architecture notes <span aria-hidden="true">↗</span></a></div></section>
+        <section class="systems-grid" aria-label="System architecture">
+          <article class="system-card"><span class="card-index">PRODUCT SURFACE</span><div class="system-icon">UI</div><h3>Operational interface</h3><p>React and TypeScript connect incident ownership, order traces, merchant health and guided recovery steps.</p><div class="card-tags"><span>React 19</span><span>TypeScript</span><span>Accessible states</span></div></article>
+          <article class="system-card"><span class="card-index">APPLICATION LOGIC</span><div class="system-icon">→</div><h3>Guarded state model</h3><p>Actions are checked against permitted transitions. Replay follows restoration, and resolution follows verification.</p><div class="card-tags"><span>Action validation</span><span>Idempotency</span><span>Audit trail</span></div></article>
+          <article class="system-card"><span class="card-index">PERSISTENCE + TESTS</span><div class="system-icon">DB</div><h3>Worker + D1</h3><p>A Cloudflare Worker uses D1 and Drizzle to persist scenario actions. Domain, UI and HTTP tests exercise the behavior.</p><div class="card-tags"><span>Workers</span><span>D1</span><span>CI checks</span></div></article>
+        </section>
+        <div class="engineering-actions"><a class="button outline" href="https://github.com/sandeepariyar/MERCHANT-SIGNAL-Merchant-Operations-Platform/tree/main/contracts" target="_blank" rel="noopener noreferrer">Inspect API contract <span aria-hidden="true">↗</span></a><a class="button outline" href="https://github.com/sandeepariyar/MERCHANT-SIGNAL-Merchant-Operations-Platform/actions" target="_blank" rel="noopener noreferrer">View automated checks <span aria-hidden="true">↗</span></a><a class="button outline" href="https://github.com/sandeepariyar/MERCHANT-SIGNAL-Merchant-Operations-Platform/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">Read security boundaries <span aria-hidden="true">↗</span></a></div>
+
+        <section class="section-intro" id="design" aria-labelledby="design-title"><div class="section-heading"><span class="eyebrow">03 / DESIGN LANGUAGE</span><h2 id="design-title">One signal, <span>many states.</span></h2></div><div class="section-description"><p>A restrained Nordic-inspired visual language with semantic color, careful density, predictable controls and clear focus states. Select a status to inspect the specimen.</p><a class="inline-link" href="https://github.com/sandeepariyar/MERCHANT-SIGNAL-Merchant-Operations-Platform/blob/main/docs/DESIGN_SYSTEM.md" target="_blank" rel="noopener noreferrer">Explore design decisions <span aria-hidden="true">↗</span></a></div></section>
+        <section class="design-showcase">
+          <div class="specimen-card"><div class="panel-eyebrow">STATUS COMPONENT / INTERACTIVE</div><h3>Operational status</h3><div class="status-selector" role="group" aria-label="Choose status specimen"><button type="button" class="selected" data-status="healthy" aria-pressed="true">Healthy</button><button type="button" data-status="risk" aria-pressed="false">At risk</button><button type="button" data-status="critical" aria-pressed="false">Critical</button></div><div id="status-specimen" class="status-display healthy"><span class="specimen-orbit" aria-hidden="true"></span><span id="status-label" class="status-pill healthy">HEALTHY</span><h4 id="status-title">Merchant operations stable</h4><p id="status-description">All monitored handoffs are processing normally.</p></div></div>
+          <div class="tokens-card"><div class="panel-eyebrow">FOUNDATIONS</div><h3>Built for legibility</h3><div class="token-swatches"><div><span style="background:#091a21"></span><strong>Ink</strong><small>#091A21</small></div><div><span style="background:#2ddba9"></span><strong>Signal</strong><small>#2DDBA9</small></div><div><span style="background:#e9f0ec"></span><strong>Surface</strong><small>#E9F0EC</small></div><div><span style="background:#e9ab5e"></span><strong>Warning</strong><small>#E9AB5E</small></div></div><div class="token-note"><strong>Functional color.</strong><p>Status is never expressed by color alone. Type, shape and labels carry the same meaning.</p></div></div>
+        </section>
+
+        <section class="closing" aria-labelledby="closing-title"><div><span class="eyebrow">SOURCE AVAILABLE / BUILT FOR REVIEW</span><h2 id="closing-title">Explore the decisions<br />behind the interface.</h2><p>Created by Sandeep Pariyar, Senior Design Engineer. A self-directed portfolio case study, not an official Wolt product or integration.</p></div><div class="closing-actions"><a class="button primary" href="https://github.com/sandeepariyar/MERCHANT-SIGNAL-Merchant-Operations-Platform" target="_blank" rel="noopener noreferrer">Open GitHub repository <span aria-hidden="true">↗</span></a><a class="button outline light" href="https://www.linkedin.com/in/sandeeppariyar" target="_blank" rel="noopener noreferrer">Sandeep on LinkedIn <span aria-hidden="true">↗</span></a></div></section>
+      </main>
+      <footer class="site-footer"><span>© 2026 Sandeep Pariyar / MERCHANT SIGNAL</span><span>Designed and engineered independently in Finland</span><a href="#top">Back to top ↑</a></footer>
+    </div>
+    <dialog id="screenshot-dialog" class="screenshot-dialog" aria-label="Merchant Signal product screenshot"><div class="dialog-bar"><strong>ACTUAL PRODUCT INTERFACE / OVERVIEW</strong><button type="button" id="close-preview" aria-label="Close screenshot">Close ✕</button></div><img src="./public/showcase/overview.jpg" alt="Enlarged Merchant Signal operational overview interface" width="1200" height="750" /><p>The deployed operational workspace is currently private. The public walkthrough on this page is independent and uses only fictional data.</p></dialog>
+  </body>
+</html>

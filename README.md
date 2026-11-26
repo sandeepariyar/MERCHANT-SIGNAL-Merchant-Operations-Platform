@@ -2,11 +2,24 @@
 
 **An independent merchant-operations engineering case study by Sandeep Pariyar.** Built with React, TypeScript, Cloudflare Workers, D1 and an interactive component library.
 
-MERCHANT SIGNAL is a modern, interactive operations workspace for a fictional Helsinki-region merchant network. It explores the product and engineering work behind reliable order delivery, POS integrations, incident response and internal support tools—the kinds of problems described in Wolt's merchant platform and support engineering roles.
+<p>
+  <a href="https://sandeepariyar.github.io/MERCHANT-SIGNAL-Merchant-Operations-Platform/"><img alt="Open interactive web showcase" src="https://img.shields.io/badge/OPEN-WEB%20SHOWCASE-0f8c70?style=for-the-badge&logo=githubpages&logoColor=white" /></a>
+  <a href="https://sandeepariyar.github.io/MERCHANT-SIGNAL-Merchant-Operations-Platform/#workflow"><img alt="Try the incident walkthrough" src="https://img.shields.io/badge/TRY-INCIDENT%20WALKTHROUGH-15363d?style=for-the-badge" /></a>
+  <a href="https://sandeepariyar.github.io/MERCHANT-SIGNAL-Merchant-Operations-Platform/#design"><img alt="Explore design system" src="https://img.shields.io/badge/EXPLORE-DESIGN%20SYSTEM-327f76?style=for-the-badge" /></a>
+</p>
+<p>
+  <a href="docs/ARCHITECTURE.md"><img alt="Architecture documentation" src="https://img.shields.io/badge/READ-ARCHITECTURE-607e77?style=flat-square" /></a>
+  <a href="docs/SECURITY.md"><img alt="Security boundaries" src="https://img.shields.io/badge/READ-SECURITY%20NOTES-607e77?style=flat-square" /></a>
+  <a href="actions"><img alt="Automated checks" src="https://img.shields.io/badge/VIEW-TEST%20RUNS-607e77?style=flat-square" /></a>
+</p>
+
+MERCHANT SIGNAL is a modern, interactive operations workspace for a fictional Helsinki-region merchant network. It explores reliable order delivery, POS integrations, incident response and internal support tools: the kinds of problems described in Wolt's merchant platform and support engineering roles.
 
 ![MERCHANT SIGNAL overview with operational metrics, activity and merchant health](public/showcase/overview.jpg)
 
-**Live demo access:** The deployed application currently remains owner-private while anonymous-session security is hardened. This public repository contains the source, a real application screenshot, a fully interactive `/design-system` route and local instructions to run and evaluate the implementation.
+**[Open the public web view](https://sandeepariyar.github.io/MERCHANT-SIGNAL-Merchant-Operations-Platform/)** to explore a responsive product case study, click through a simulated POS recovery and interact with design-system status components. The web showcase is static and uses fictional data. It does not connect to the backend.
+
+**Full operational app:** The deployed React + Worker + D1 application remains owner-private while anonymous-session security is hardened. This public repository includes its source, an actual interface screenshot, the app's `/design-system` route and local setup instructions. You can inspect and run the real implementation locally.
 
 This is **not** a Wolt product, a Wolt integration, or a copy of its internal tools. Every merchant, order, event and status in this demonstration is synthetic.
 
@@ -37,7 +50,7 @@ The four incident types have **different recovery plans**. POS failures restore/
 | System design | Architecture, reliability and accessibility decisions |
 | Design system (`/design-system`) | Live component specimens, semantic tokens, states, typography, spacing and accessibility principles |
 
-The design-system page reuses the application's `StatusPill`, `MetricCards`, `IncidentQueue`, `Timeline`, `MerchantMark` and `ActivityGraph`. It is a read-only component explorer: interacting with its specimens does not write to the demo API.
+The full application's design-system page reuses its `StatusPill`, `MetricCards`, `IncidentQueue`, `Timeline`, `MerchantMark` and `ActivityGraph`. It is a read-only component explorer: interacting with its specimens does not write to the demo API. The public [web view](https://sandeepariyar.github.io/MERCHANT-SIGNAL-Merchant-Operations-Platform/#design) features a separate static status specimen.
 
 ## Engineering architecture
 
@@ -45,7 +58,7 @@ The design-system page reuses the application's `StatusPill`, `MetricCards`, `In
 - **Backend:** TypeScript API routes on a Cloudflare Worker. All scenario mutations are validated on the server, not only in the UI.
 - **Persistence:** Cloudflare D1 + Drizzle ORM. An append-only action history drives a deterministic projection of current state and incident timelines.
 - **Reliability:** Per-session action keys with payload conflict detection, database-row-ordered replay, explicit ownership/state transitions, disabled invalid actions, resilient API-error presentation and polling for state refresh.
-- **Testing:** Eight Node domain tests, five React Testing Library interaction tests and seven live Worker/D1 HTTP integration scenarios. The API suite covers malformed JSON, idempotency, persistence, ownership, recovery and reset. TypeScript runs in strict mode.
+- **Testing:** Eight Node domain tests, eight React Testing Library interaction tests and seven live Worker/D1 HTTP integration scenarios. The API suite covers malformed JSON, idempotency, persistence, ownership, recovery and reset. TypeScript runs in strict mode.
 - **Delivery:** A GitHub Actions workflow runs lint, strict type checking, domain/UI tests, a production build, D1 migrations and Worker API scenarios.
 
 The backend is **TypeScript**, not Go. The route shapes are straightforward to implement in Go later; `contracts/openapi.yaml` records the current HTTP contract. Neither real Wolt account access nor merchant APIs are required.
@@ -105,6 +118,7 @@ npm run lint
 
 ## Decisions and scope
 
+- The GitHub Pages web view is a standalone, read-only presentation with a simulated walkthrough. It does not imply the authenticated application backend is deployed publicly.
 - Synthetic data keeps the demo safe, reproducible and usable without a merchant account.
 - An action log provides a simple audit history and allows deterministic reconstruction of state.
 - The chart is explicitly illustrative; it is not live partner telemetry.
